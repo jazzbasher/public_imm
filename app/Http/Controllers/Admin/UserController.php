@@ -34,4 +34,37 @@ class UserController extends Controller
         
         return redirect()->route('admin.users.create')->with('success', 'User registered successfully!');
     }
+
+    public function manageusers()
+    {
+        $users = User::all();
+
+        return view('admin.users.manage', compact('users'));
+
+    }
+
+    public function editPassword(User $user)
+    {
+        return view('admin.users.changepass', compact('user'));
+    }
+
+    public function updatePassword(Request $request, User $user)
+    {
+         // 1. Validate the new password inputs
+        $request->validate([
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
+        ]);
+
+        // 2. Update the user record with the new hashed password
+        $user->update([
+            'password' => Hash::make($request->password),
+        ]);
+
+        // 3. Redirect back with a success notice
+        return redirect()
+            ->route('admin.users.manage')
+            ->with('success', "Password for {$user->name} has been updated successfully.");
+    }
+
+
 }

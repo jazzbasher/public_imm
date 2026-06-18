@@ -365,10 +365,17 @@ return [
         [
         'text' => 'NBD Dashboard',
         'url'  => 'admin/nbd/dashboard',
-        'icon' => 'fas fa-user-lock',
-        'icon_color' => 'cyan',
+        'icon' => 'fas fa-tachometer-alt',
+        'icon_color' => 'warning',
         'can'  => 'admin', // This locks the item
         'active' => ['admin/nbd/', 'admin/nbd/*'],
+        ],
+        [
+        'text' => 'User MGMT',
+        'url'  => 'admin/usermanagement',
+        'icon' => 'fas fa-user-lock',
+        'icon_color' => 'info',
+        'can'  => 'admin', // This locks the item
         ],
         
         // ['header' => 'account_settings'],

@@ -22,6 +22,14 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/admin/users/create', [UserController::class, 'create'])->name('admin.users.create');
     Route::post('/admin/users', [UserController::class, 'store'])->name('admin.users.store');
 
+    Route::get('/admin/usermanagement', [UserController::class, 'manageusers'])->name('admin.users.manage');
+
+    Route::get('/admin/users/change-password/{user}', [UserController::class, 'editPassword'])
+        ->name('admin.users.edit-password');
+
+    Route::put('/admin/users/{user}/password', [UserController::class, 'updatePassword'])
+        ->name('admin.users.update-password');
+
     Route::get('/admin/nbd/dashboard', [AdminNBDController::class, 'nbddashboard'])->name('admin.nbd.dashboard');
 
     Route::get('/admin/nbd/sales/{id}', [AdminNBDController::class, 'usersales'])->name('sales.user');
@@ -41,6 +49,8 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/admin/nbd/opportunities', [AdminNBDController::class, 'adminopp'])->name('admin.nbd.opps');
 
     Route::get('/admin/nbd/pipelines', [AdminNBDController::class, 'adminpipeline'])->name('admin.nbd.pipelines');
+
+
 
 });
 

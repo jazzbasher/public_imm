@@ -2,9 +2,9 @@
 
 @section('title', 'Home')
 
-@section('content_header')
-    <h1>Home</h1>
-@stop
+@section('content_top_nav_right')
+            {{ Breadcrumbs::render('admincreateuser') }}
+@endsection
 
 @section('content')
 
@@ -101,12 +101,13 @@
                             <label class="form-label d-block">Is Sales?</label>
 
                             <div class="form-check form-check-inline">
-                                <input class="form-check-input" type="radio" name="is_sales" id="not_sales" value="0"  @checked(old('sales', 0) === 0)>
+                                <input class="form-check-input" type="radio" name="is_sales" id="not_sales" value="0">
                                 <label class="form-check-label" for="not_sales">No</label>
                             </div>
 
                             <div class="form-check form-check-inline">
-                                <input class="form-check-input" type="radio" name="is_sales" id="is_sales" value="1">
+                                <input class="form-check-input" type="radio" name="is_sales" id="is_sales" value="1"
+                                @checked(old('sales', 1) === 1)>
                                 <label class="form-check-label" for="is_sales">Yes</label>
                             </div>
                         </div>
