@@ -72,6 +72,9 @@
                           Customer
                       </th>
                       <th>
+                          Address
+                      </th>
+                      <th>
                           Interest
                       </th>
                       <th>
@@ -105,6 +108,9 @@
                   <tr>
                       <td>
                           {{ $opportunity->customer }}
+                      </td>
+                      <td>
+                          {{ $opportunity->address }}
                       </td>
                       <td>
                           {{ $opportunity->interest }} 

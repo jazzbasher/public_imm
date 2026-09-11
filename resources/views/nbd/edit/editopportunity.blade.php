@@ -33,6 +33,10 @@
                         <input type="text" class="form-control" id="customer" name="customer" value="{{ $opportunity->customer }}" autocomplete="off">
                       </div>
                       <div class="form-group">
+                        <label for="title">Address</label>
+                        <input type="text" class="form-control" id="address" name="address" value="{{ $opportunity->address }}" autocomplete="off">
+                      </div>
+                      <div class="form-group">
                         <label for="title">Product Interest</label>
                         <input type="text" class="form-control" id="interest" name="interest" value="{{ $opportunity->interest }}"  autocomplete="off">
                       </div>

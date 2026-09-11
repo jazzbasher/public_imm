@@ -245,7 +245,7 @@ class AdminNBDController extends Controller
 
 
 
-        $heads = ['Sales','Customer', 'Interest', 'Quote?', 'Value', 'Projected', 'Confidence', 'Rep', 'Notes', 'Created', '', ''];
+        $heads = ['Sales','Customer', 'Address', 'Interest', 'Quote?', 'Value', 'Projected', 'Confidence', 'Rep', 'Notes', 'Created', '', ''];
         $data = [];
 
 
@@ -254,6 +254,7 @@ class AdminNBDController extends Controller
                 $dataopps[] = [
                     strtok($opp->user->name, " "),
                     $opp->customer,
+                    $opp->address,
                     $opp->interest,
                     $this->yesNo($opp->quote),
                     $opp->projected_value !== null ? number_format($opp->projected_value,0) : '',
@@ -448,7 +449,7 @@ class AdminNBDController extends Controller
 
         $leadheads = ['Lead', 'Address', 'Planned', 'Contact?', 'Name', 'email', 'Notes', 'Created', '', ''];
 
-        $oppsheads = ['Customer', 'Interest', 'Quote?', 'ProjectedValue', 'CloseDate', 'Confidence', 'Rep', 'Notes', 'Created', '', ''];
+        $oppsheads = ['Customer', 'Address', 'Interest', 'Quote?', 'ProjectedValue', 'CloseDate', 'Confidence', 'Rep', 'Notes', 'Created', '', ''];
 
         $callsheads = ['Customer', 'Vendor', 'Rep', 'Worked', 'Notes','Created', '', ''];
 
@@ -494,6 +495,7 @@ class AdminNBDController extends Controller
 
                 $dataopps[] = [
                     $opps->customer,
+                    $opps->address,
                     $opps->interest,
                     $this->yesNo($opps->quote),
                     $opps->projected_value !== null ? number_format($opps->projected_value,0) : '',

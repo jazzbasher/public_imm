@@ -234,6 +234,7 @@ class NBDController extends Controller
 
          $request->validate([
             'customer' => 'max:255',
+            'address' => 'max:250',
             'interest' => 'max:255|nullable',
             'user_id' => 'required',
             'close_date' => 'date_format:Y-m-d|nullable',
@@ -545,6 +546,7 @@ class NBDController extends Controller
 
          $request->validate([
             'customer' => 'max:255',
+            'address' => 'max:250',
             'interest' => 'max:255|nullable',
             'close_date' => 'date_format:Y-m-d|nullable',
             'projected_value' => 'nullable',
