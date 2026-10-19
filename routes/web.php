@@ -68,6 +68,10 @@ Route::get('/', function () {
     return redirect('nbd/newleads');
 });
 
+Route::get('/home', function () {
+    return redirect('nbd/newleads');
+});
+
 
 Route::get('nbd/newleads', [NBDController::class, 'newleads'])->name('nbd.newleads');
 
