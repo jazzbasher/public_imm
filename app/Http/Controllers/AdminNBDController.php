@@ -474,7 +474,7 @@ class AdminNBDController extends Controller
             $dataleads[] = [
                 $lead->new_lead,
                 $lead->address,
-                Carbon::parse($lead->date_planned)->format('m-d-y'),
+                Carbon::make($lead->date_planned)?->format('m-d-y'),
                 $this->yesNo($lead->contact_made),
                 $lead->contactname,
                 $lead->email,
