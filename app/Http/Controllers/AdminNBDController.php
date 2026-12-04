@@ -605,12 +605,12 @@ class AdminNBDController extends Controller
 
         $oppsconfig = [
             'data' => $dataopps,
-            'order' => [[8, 'desc']],
+            'order' => [[9, 'desc']],
             'responsive' => true,
             'paging' => false,
             'info'  => false,
             'language' => ['emptyTable' => "No New Opportunties"],
-            'columns' => [['orderable' => false], ['orderable' => false], ['orderable' => false], ['orderable' => false], null, ['orderable' => false], ['orderable' => false], ['orderable' => false], null, ['className' => 'dt-center editor-edit', 'defaultContent' => '<i class="fas fa-pencil-alt"/>', 'orderable' => false], ['className' => 'dt-center editor-edit', 'defaultContent' => '<i class="fas fa-trash-alt"/>', 'orderable' => false]],
+            'columns' => [['orderable' => false], ['orderable' => false], ['orderable' => false], ['orderable' => false], null, ['orderable' => false], ['orderable' => false], ['orderable' => false], null, null, ['className' => 'dt-center editor-edit', 'defaultContent' => '<i class="fas fa-pencil-alt"/>', 'orderable' => false], ['className' => 'dt-center editor-edit', 'defaultContent' => '<i class="fas fa-trash-alt"/>', 'orderable' => false]],
             'buttons' =>  [
                 [ 
                     'extend' => 'excelHtml5',
